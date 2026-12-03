@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172f2b;
+  background: #f3f6f5;
+  --accent: #145c4d;
+  --border: #d3ded9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 55rem); margin: 2rem auto; }
+header { display: flex; justify-content: space-between; align-items: end; gap: .75rem; margin-bottom: 1.5rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.1; }
+.date { color: #46635b; margin-bottom: .35rem; }
+button, input { font: inherit; }
+button { min-height: 44px; cursor: pointer; border: 1px solid transparent; border-radius: .6rem; padding: .5rem .85rem; background: var(--accent); color: white; }
+button:disabled { opacity: .6; cursor: wait; }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #368675; outline-offset: 3px; }
+.secondary, nav button { background: white; color: var(--accent); border-color: var(--border); }
+nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+nav [aria-pressed=true] { background: #d8ece4; border-color: #6b9788; }
+.notice { padding: .7rem 1rem; background: #fff3d4; color: #68460b; border-radius: .5rem; margin-bottom: 1rem; }
+#status, .form-error { color: #983130; margin-block: .5rem; }
+#status:empty, .form-error:empty { display: none; }
+#appointments { display: grid; gap: .65rem; margin-top: .9rem; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; background: white; border: 1px solid var(--border); border-radius: .75rem; padding: .9rem 1rem; overflow-wrap: anywhere; }
+.card h2 { font-size: 1.1rem; }
+.card .meta, details { color: #46635b; font-size: .9rem; }
+.card a { color: var(--accent); }
+.badge { justify-self: end; align-self: start; font-size: .85rem; padding: .2rem .55rem; background: #e7eceb; border-radius: .5rem; }
+.badge[data-state=pending], .badge[data-state=reschedule_requested] { background: #fff1cf; color: #68460b; }
+.badge[data-state=confirmed], .badge[data-state=attended] { background: #d9eee2; color: #1d5c3a; }
+.badge[data-state=no_show], .badge[data-state=cancelled] { background: #f9e3e3; color: #842e2e; }
+.actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem; }
+details { grid-column: 1 / -1; }
+summary { cursor: pointer; }
+.empty { padding: 1.3rem; text-align: center; color: #46635b; background: white; border-radius: .65rem; }
+footer { margin-top: 1rem; }
+dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); color: inherit; padding: 1.2rem; border: 1px solid var(--border); border-radius: .8rem; }
+dialog::backdrop { background: rgb(17 35 30 / .5); }
+form, form label { display: grid; gap: .35rem; }
+form { gap: .7rem; }
+input { min-width: 0; min-height: 44px; border: 1px solid #94ada3; border-radius: .4rem; padding: .35rem .5rem; }
+.checkbox { display: flex; align-items: center; gap: .6rem; }
+.checkbox input { min-height: auto; width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
+.form-actions { display: flex; justify-content: end; gap: .5rem; }
+@media (max-width: 360px) {
+  header { align-items: start; flex-direction: column; }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .badge { justify-self: start; }
+}

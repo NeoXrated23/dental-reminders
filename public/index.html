@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programări · Dental Reminders</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p id="today" class="date"></p>
+        <h1>Programări</h1>
+      </div>
+      <button id="new" type="button">Adaugă programare</button>
+    </header>
+    <p id="demo" class="notice" hidden>Mod demo. Mesajele sunt simulate.</p>
+    <nav id="filters" aria-label="Filtre programări">
+      <button type="button" data-filter="today" aria-pressed="true">Azi</button>
+      <button type="button" data-filter="calls" aria-pressed="false">De sunat <span id="call-count"></span></button>
+      <button type="button" data-filter="upcoming" aria-pressed="false">Viitoare</button>
+      <button type="button" data-filter="history" aria-pressed="false">Istoric</button>
+    </nav>
+    <p id="status" role="status"></p>
+    <section id="appointments" aria-label="Lista programărilor"></section>
+    <footer><button id="refresh" type="button" class="secondary">Verifică reminderele</button></footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="form-title">
+    <form id="appointment-form">
+      <h2 id="form-title">Programare nouă</h2>
+      <label>Nume pacient <input name="patientName" required maxlength="120"></label>
+      <label>Telefon <input name="phone" type="tel" placeholder="07…" required maxlength="30"></label>
+      <label>Data și ora (România) <input name="appointmentTime" type="datetime-local" required></label>
+      <label class="checkbox"><input name="whatsappOptIn" type="checkbox"> Pacientul a optat pentru remindere prin WhatsApp</label>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="form-actions">
+        <button id="dismiss" type="button" class="secondary">Închide</button>
+        <button id="save" type="submit">Salvează</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
